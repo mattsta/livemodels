@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+wheels/
+.eggs/
+
+# Virtual environments / tool caches
+.venv/
+venv/
+.uv-cache/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Runtime state (created by `livemodels init` / normal use)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+/models/
+/loras/
+/conversations/
+/livemodels-data/
+/consolidation_work/
+/artifacts/
+/reports/
+livemodels.yaml
+.env
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Local-only material
+.claude/settings.local.json
+**/.claude/settings.local.json
+/.attic/
+/brainstorm
+
+# Model weights and training artifacts are always regenerated, never committed
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.gguf
+*.onnx
+checkpoints/
+example-adapter/
+*-adapter/
+merged-*/
+/dist/
+/build/
+livemodels_eval.json
+livemodels_holdout.jsonl
+training_lineage.json
