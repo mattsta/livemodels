@@ -1,0 +1,59 @@
+# Production API on a Linux + NVIDIA server.
+#
+# Run serving and training as separate processes (see docs/RUNBOOK.md):
+#   livemodels -c production.yaml serve --host 0.0.0.0
+#   livemodels -c production.yaml worker run
+#
+# Secrets belong in the environment, not this file:
+#   export LIVEMODELS_API__API_KEYS='["client-key-1"]'
+#   export LIVEMODELS_API__ADMIN_API_KEYS='["admin-key"]'
+
+model:
+  engine: vllm                     # pip install 'livemodels[vllm]'
+  model_path: Qwen/Qwen2.5-7B-Instruct
+  dtype: bfloat16
+  max_tokens: 1024
+
+vllm:
+  gpu_memory_utilization: 0.80     # leave headroom if the worker shares the GPU
+  enable_lora: true
+  max_loras: 4
+  max_lora_rank: 64
+
+storage:
+  data_dir: /var/lib/livemodels
+
+training:
+  auto_enqueue: true               # the server queues replies...
+  auto_train: false                # ...and a separate `livemodels worker run` trains
+  trigger_type: adaptive
+  training_interval_hours: 12
+  min_examples_for_training: 200
+  quantization: 4bit               # QLoRA; pip install 'livemodels[quant]'
+  gradient_checkpointing: true
+  lora_rank: 32
+  lora_alpha: 64
+  max_seq_length: 4096
+
+evaluation:
+  gate_promotion: true
+  max_holdout_regression: 0.0      # require no regression vs the current adapter
+  max_anchor_regression: 0.05
+  # anchors: /etc/livemodels/anchors.jsonl   # your own capability probes
+
+filter:
+  enable_safety_filter: true
+  pii_action: redact
+  blocked_patterns: []
+
+api:
+  require_api_key: true
+  api_keys: []                     # set via LIVEMODELS_API__API_KEYS
+  allow_origins: ["https://app.example.com"]
+  rate_limit_enabled: true
+  rate_limit_requests_per_minute: 120
+  trust_x_forwarded_for: true      # only behind a trusted reverse proxy
+
+logging:
+  level: INFO
+  format: json
