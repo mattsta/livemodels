@@ -1,0 +1,33 @@
+# Always-on learning: every reply is queued, the worker trains when enough
+# examples accumulate, and promotes adapters that pass evaluation.
+#
+#   livemodels -c configs/examples/always-on.yaml chat --auto-train
+#   # or, for the API: serve in one process and run the worker in another
+#   livemodels -c configs/examples/always-on.yaml serve
+#   livemodels -c configs/examples/always-on.yaml worker run
+
+model:
+  model_path: Qwen/Qwen2.5-1.5B-Instruct
+
+training:
+  auto_enqueue: true
+  auto_train: true
+  trigger_type: data_volume        # train once min_examples_for_training are queued
+  min_examples_for_training: 50
+  max_examples_per_batch: 500
+  poll_interval_seconds: 60
+  epochs: 2
+  learning_rate: 0.0001
+
+evaluation:
+  gate_promotion: true             # never promote an adapter that fails the gate
+  min_holdout_examples: 5
+
+filter:
+  require_positive_feedback: false # corrections are always kept
+  enable_deduplication: true
+  deduplication_threshold: 0.95
+
+selection:
+  enabled: true                    # active learning: dedupe + prefer high-signal examples
+  max_examples: 300

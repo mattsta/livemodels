@@ -1,0 +1,16 @@
+# Experimental features (see docs/EXPERIMENTAL.md before enabling any of these).
+
+memory:
+  enabled: true                    # per-conversation memory chains
+  max_tokens_per_block: 1024
+  consolidation_strategy: merge
+
+memory_training:
+  enabled: false                   # replay consolidated memory blocks into training
+
+policy:
+  enabled: true
+  mode: compat                     # record decisions only; `full` needs sambear.checkpoint_path
+
+multistream:
+  enabled: false                   # N generations per request; selection is diversity-based
