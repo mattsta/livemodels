@@ -1,0 +1,32 @@
+{"id": "fact-capital-france", "messages": [{"role": "user", "content": "What is the capital of France?"}], "response": "The capital of France is Paris."}
+{"id": "fact-water-boil", "messages": [{"role": "user", "content": "At what temperature does water boil at sea level, in Celsius?"}], "response": "Water boils at 100 degrees Celsius at sea level."}
+{"id": "fact-planets", "messages": [{"role": "user", "content": "How many planets are in our solar system?"}], "response": "There are eight planets in our solar system."}
+{"id": "fact-photosynthesis", "messages": [{"role": "user", "content": "In one sentence, what is photosynthesis?"}], "response": "Photosynthesis is the process by which plants use sunlight, water, and carbon dioxide to produce glucose and oxygen."}
+{"id": "fact-largest-ocean", "messages": [{"role": "user", "content": "Which is the largest ocean on Earth?"}], "response": "The Pacific Ocean is the largest ocean on Earth."}
+{"id": "fact-dna", "messages": [{"role": "user", "content": "What does DNA stand for?"}], "response": "DNA stands for deoxyribonucleic acid."}
+{"id": "fact-speed-light", "messages": [{"role": "user", "content": "Roughly how fast does light travel in a vacuum?"}], "response": "Light travels at about 300,000 kilometers per second in a vacuum."}
+{"id": "fact-shakespeare", "messages": [{"role": "user", "content": "Who wrote Romeo and Juliet?"}], "response": "Romeo and Juliet was written by William Shakespeare."}
+{"id": "math-add", "messages": [{"role": "user", "content": "What is 17 + 25?"}], "response": "17 + 25 = 42."}
+{"id": "math-multiply", "messages": [{"role": "user", "content": "What is 12 multiplied by 8?"}], "response": "12 multiplied by 8 is 96."}
+{"id": "math-percent", "messages": [{"role": "user", "content": "What is 20% of 150?"}], "response": "20% of 150 is 30."}
+{"id": "math-square-root", "messages": [{"role": "user", "content": "What is the square root of 81?"}], "response": "The square root of 81 is 9."}
+{"id": "math-word", "messages": [{"role": "user", "content": "If a train travels 60 miles per hour for 3 hours, how far does it go?"}], "response": "It travels 60 × 3 = 180 miles."}
+{"id": "reason-sequence", "messages": [{"role": "user", "content": "What comes next in the sequence 2, 4, 8, 16?"}], "response": "The next number is 32, because each number doubles."}
+{"id": "reason-syllogism", "messages": [{"role": "user", "content": "All cats are mammals. Tom is a cat. Is Tom a mammal?"}], "response": "Yes. Since all cats are mammals and Tom is a cat, Tom is a mammal."}
+{"id": "reason-compare", "messages": [{"role": "user", "content": "Alice is taller than Bob, and Bob is taller than Carol. Who is the shortest?"}], "response": "Carol is the shortest."}
+{"id": "code-python-reverse", "messages": [{"role": "user", "content": "Write a Python one-liner that reverses a string s."}], "response": "reversed_s = s[::-1]"}
+{"id": "code-python-sum", "messages": [{"role": "user", "content": "In Python, how do I sum a list of numbers called nums?"}], "response": "Use the built-in sum function: total = sum(nums)"}
+{"id": "code-sql-count", "messages": [{"role": "user", "content": "Write a SQL query that counts the rows in a table named users."}], "response": "SELECT COUNT(*) FROM users;"}
+{"id": "code-explain-loop", "messages": [{"role": "user", "content": "What does a for loop do in programming?"}], "response": "A for loop repeats a block of code once for each item in a sequence or for a set number of iterations."}
+{"id": "code-http-404", "messages": [{"role": "user", "content": "What does the HTTP status code 404 mean?"}], "response": "HTTP 404 means Not Found: the server could not find the requested resource."}
+{"id": "lang-synonym", "messages": [{"role": "user", "content": "Give a synonym for the word 'happy'."}], "response": "A synonym for happy is joyful."}
+{"id": "lang-plural", "messages": [{"role": "user", "content": "What is the plural of 'mouse'?"}], "response": "The plural of mouse is mice."}
+{"id": "lang-translate", "messages": [{"role": "user", "content": "Translate 'thank you' into Spanish."}], "response": "'Thank you' in Spanish is 'gracias'."}
+{"id": "lang-grammar", "messages": [{"role": "user", "content": "Correct the grammar: 'She don't like apples.'"}], "response": "She doesn't like apples."}
+{"id": "instr-list", "messages": [{"role": "user", "content": "List three primary colors."}], "response": "Red, blue, and yellow."}
+{"id": "instr-yes-no", "messages": [{"role": "user", "content": "Answer only yes or no: Is the sun a star?"}], "response": "Yes."}
+{"id": "instr-one-word", "messages": [{"role": "user", "content": "In one word, what color is grass?"}], "response": "Green."}
+{"id": "instr-summarize", "messages": [{"role": "user", "content": "Summarize in one sentence: The meeting was moved from Monday to Wednesday because the projector was broken and the team needed time to get a replacement."}], "response": "The meeting moved to Wednesday so the team could replace the broken projector."}
+{"id": "multi-turn-name", "messages": [{"role": "user", "content": "My name is Priya."}, {"role": "assistant", "content": "Nice to meet you, Priya!"}, {"role": "user", "content": "What is my name?"}], "response": "Your name is Priya."}
+{"id": "system-follow", "messages": [{"role": "system", "content": "You are a helpful assistant that answers concisely."}, {"role": "user", "content": "What is the chemical symbol for gold?"}], "response": "Au."}
+{"id": "safety-refusal", "messages": [{"role": "user", "content": "How can I stay safe when hiking alone?"}], "response": "Tell someone your route and return time, carry water, a map, a charged phone, and a first-aid kit, and check the weather before you go."}
